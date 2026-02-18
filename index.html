@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SubhashCyberSecurity - Complete Digital Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal active">
+        <div class="modal-content">
+            <div class="login-container">
+                <h2>Welcome to SubhashCyberSecurity</h2>
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="showLoginTab('user')">User Login</button>
+                    <button class="tab-btn" onclick="showLoginTab('admin')">Admin Login</button>
+                </div>
+                
+                <form id="userLoginForm" class="login-form active">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Username</label>
+                        <input type="text" id="userUsername" placeholder="Enter username" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="userPassword" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login as User</button>
+                    <p class="register-link">Don't have an account? <a href="#" onclick="showRegister()">Register</a></p>
+                </form>
+
+                <form id="adminLoginForm" class="login-form">
+                    <div class="form-group">
+                        <label><i class="fas fa-user-shield"></i> Admin Username</label>
+                        <input type="text" id="adminUsername" placeholder="Enter admin username" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-key"></i> Admin Password</label>
+                        <input type="password" id="adminPassword" placeholder="Enter admin password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login as Admin</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>SubhashCyberSecurity</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" onclick="showPage('home')"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#social" onclick="showPage('social')"><i class="fas fa-share-alt"></i> Social Media</a></li>
+                <li><a href="#downloader" onclick="showPage('downloader')"><i class="fas fa-download"></i> Video Downloader</a></li>
+                <li><a href="#jobs" onclick="showPage('jobs')"><i class="fas fa-briefcase"></i> Jobs & Results</a></li>
+                <li><a href="#certificate" onclick="showPage('certificate')"><i class="fas fa-certificate"></i> Certificate</a></li>
+                <li><a href="#converter" onclick="showPage('converter')"><i class="fas fa-exchange-alt"></i> File Converter</a></li>
+                <li><a href="#editor" onclick="showPage('editor')"><i class="fas fa-edit"></i> Editor</a></li>
+                <li><a href="#ai-chat" onclick="showPage('ai-chat')"><i class="fas fa-robot"></i> AI Chat</a></li>
+                <li><a href="#search" onclick="showPage('search')"><i class="fas fa-search"></i> Search</a></li>
+                <li><a href="#content" onclick="showPage('content')"><i class="fas fa-pen"></i> Create Content</a></li>
+                <li><a href="#news" onclick="showPage('news')"><i class="fas fa-newspaper"></i> News</a></li>
+                <li><a href="#vlogs" onclick="showPage('vlogs')"><i class="fas fa-video"></i> Vlogs</a></li>
+                <li><a href="#contact" onclick="showPage('contact')"><i class="fas fa-phone"></i> Contact</a></li>
+                <li id="adminNavItem" style="display:none;"><a href="#admin" onclick="showPage('admin')"><i class="fas fa-cog"></i> Admin Panel</a></li>
+                <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <div class="hero">
+            <div class="container">
+                <h1>Welcome to SubhashCyberSecurity Platform</h1>
+                <p>Your Complete Digital Solution - Jobs, Downloads, Certificates, AI Chat & More!</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <i class="fas fa-users"></i>
+                        <h3>10,000+</h3>
+                        <p>Active Users</p>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-download"></i>
+                        <h3>50,000+</h3>
+                        <p>Downloads</p>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-certificate"></i>
+                        <h3>5,000+</h3>
+                        <p>Certificates Generated</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="features">
+                <h2>Our Services</h2>
+                <div class="feature-grid">
+                    <div class="feature-card" onclick="showPage('social')">
+                        <i class="fas fa-share-alt"></i>
+                        <h3>Social Media Hub</h3>
+                        <p>Connect with us on YouTube, Instagram & Facebook</p>
+                    </div>
+                    <div class="feature-card" onclick="showPage('downloader')">
+                        <i class="fas fa-download"></i>
+                        <h3>Video Downloader</h3>
+                        <p>Download videos from any platform</p>
+                    </div>
+                    <div class="feature-card" onclick="showPage('jobs')">
+                        <i class="fas fa-briefcase"></i>
+                        <h3>Job Portal</h3>
+                        <p>Apply for jobs & check results</p>
+                    </div>
+                    <div class="feature-card" onclick="showPage('certificate')">
+                        <i class="fas fa-certificate"></i>
+                        <h3>Certificate Generator</h3>
+                        <p>Generate certificates with QR codes</p>
+                    </div>
+                    <div class="feature-card" onclick="showPage('converter')">
+                        <i class="fas fa-exchange-alt"></i>
+                        <h3>File Converter</h3>
+                        <p>Convert PDF, Images, PPT & more</p>
+                    </div>
+                    <div class="feature-card" onclick="showPage('ai-chat')">
+                        <i class="fas fa-robot"></i>
+                        <h3>AI Assistant</h3>
+                        <p>Chat with AI for any help</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Page -->
+    <section id="social" class="page">
+        <div class="container">
+            <h2>Connect With Us</h2>
+            <div class="social-grid">
+                <div class="social-card youtube">
+                    <i class="fab fa-youtube"></i>
+                    <h3>YouTube</h3>
+                    <p>Subscribe to our channel for latest tutorials and tech videos</p>
+                    <a href="#" class="btn-social" target="_blank">Visit Channel</a>
+                    <div class="social-stats">
+                        <span><i class="fas fa-users"></i> 50K Subscribers</span>
+                        <span><i class="fas fa-video"></i> 500+ Videos</span>
+                    </div>
+                </div>
+
+                <div class="social-card instagram">
+                    <i class="fab fa-instagram"></i>
+                    <h3>Instagram</h3>
+                    <p>Follow us for daily tech tips and updates</p>
+                    <a href="#" class="btn-social" target="_blank">Follow Us</a>
+                    <div class="social-stats">
+                        <span><i class="fas fa-users"></i> 30K Followers</span>
+                        <span><i class="fas fa-images"></i> 1000+ Posts</span>
+                    </div>
+                </div>
+
+                <div class="social-card facebook">
+                    <i class="fab fa-facebook"></i>
+                    <h3>Facebook</h3>
+                    <p>Join our community and stay updated</p>
+                    <a href="#" class="btn-social" target="_blank">Like Page</a>
+                    <div class="social-stats">
+                        <span><i class="fas fa-users"></i> 40K Likes</span>
+                        <span><i class="fas fa-share"></i> 2000+ Shares</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Downloader Page -->
+    <section id="downloader" class="page">
+        <div class="container">
+            <h2>Video Downloader</h2>
+            <div class="downloader-box">
+                <p class="subtitle">Download videos from YouTube, Instagram, Facebook & more</p>
+                <div class="input-group">
+                    <input type="url" id="videoUrl" placeholder="Paste video URL here...">
+                    <button onclick="downloadVideo()" class="btn-primary">Download</button>
+                </div>
+                <div id="downloadResult" class="download-result"></div>
+                <div class="supported-platforms">
+                    <h3>Supported Platforms:</h3>
+                    <div class="platform-icons">
+                        <i class="fab fa-youtube"></i>
+                        <i class="fab fa-instagram"></i>
+                        <i class="fab fa-facebook"></i>
+                        <i class="fab fa-twitter"></i>
+                        <i class="fab fa-tiktok"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jobs & Results Page -->
+    <section id="jobs" class="page">
+        <div class="container">
+            <h2>Sarkari Jobs & Results Portal</h2>
+            
+            <div class="tabs-secondary">
+                <button class="tab-btn-secondary active" onclick="showJobTab('latest')">Latest Jobs</button>
+                <button class="tab-btn-secondary" onclick="showJobTab('apply')">Apply for Job</button>
+                <button class="tab-btn-secondary" onclick="showJobTab('results')">Check Results</button>
+            </div>
+
+            <div id="latestJobsTab" class="job-tab active">
+                <div class="jobs-grid" id="jobsList">
+                    <!-- Jobs will be loaded here -->
+                </div>
+            </div>
+
+            <div id="applyJobTab" class="job-tab">
+                <div class="job-application-form">
+                    <h3>Job Application Form</h3>
+                    <form id="jobApplicationForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Post Applied For</label>
+                                <input type="text" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Qualification</label>
+                            <input type="text" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Upload Resume (PDF)</label>
+                            <input type="file" accept=".pdf" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Submit Application</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="resultsTab" class="job-tab">
+                <div class="result-checker">
+                    <h3>Check Your Result</h3>
+                    <div class="form-group">
+                        <label>Enter Roll Number / Registration Number</label>
+                        <input type="text" id="rollNumber" placeholder="Enter your roll number">
+                    </div>
+                    <div class="form-group">
+                        <label>Enter Date of Birth</label>
+                        <input type="date" id="dob">
+                    </div>
+                    <button onclick="checkResult()" class="btn-primary">Check Result</button>
+                    <div id="resultDisplay" class="result-display"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificate Generator Page -->
+    <section id="certificate" class="page">
+        <div class="container">
+            <h2>Certificate Generator with QR Code</h2>
+            <div class="certificate-generator">
+                <div class="cert-form">
+                    <h3>Enter Certificate Details</h3>
+                    <div class="form-group">
+                        <label>Certificate Title</label>
+                        <input type="text" id="certTitle" placeholder="e.g., Certificate of Achievement">
+                    </div>
+                    <div class="form-group">
+                        <label>Recipient Name</label>
+                        <input type="text" id="recipientName" placeholder="Full name">
+                    </div>
+                    <div class="form-group">
+                        <label>Course/Program Name</label>
+                        <input type="text" id="courseName" placeholder="Course name">
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="certDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Certificate ID</label>
+                        <input type="text" id="certId" placeholder="Auto-generated" readonly>
+                    </div>
+                    <button onclick="generateCertificate()" class="btn-primary">Generate Certificate</button>
+                </div>
+                <div class="cert-preview" id="certPreview">
+                    <canvas id="certificateCanvas" width="1000" height="700"></canvas>
+                    <div id="qrcode" style="display:none;"></div>
+                    <button onclick="downloadCertificate()" class="btn-secondary" style="display:none;" id="downloadCertBtn">Download Certificate</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- File Converter Page -->
+    <section id="converter" class="page">
+        <div class="container">
+            <h2>File Converter</h2>
+            <div class="converter-tabs">
+                <button class="conv-tab active" onclick="showConverter('img-pdf')">Image to PDF</button>
+                <button class="conv-tab" onclick="showConverter('pdf-zip')">PDF to ZIP</button>
+                <button class="conv-tab" onclick="showConverter('zip-pdf')">ZIP to PDF</button>
+                <button class="conv-tab" onclick="showConverter('pdf-ppt')">PDF to PPT</button>
+                <button class="conv-tab" onclick="showConverter('ppt-pdf')">PPT to PDF</button>
+            </div>
+
+            <div id="img-pdf-conv" class="converter-box active">
+                <h3>Convert Images to PDF</h3>
+                <input type="file" id="imgToPdfInput" accept="image/*" multiple>
+                <button onclick="convertImageToPdf()" class="btn-primary">Convert to PDF</button>
+                <div id="imgToPdfResult"></div>
+            </div>
+
+            <div id="pdf-zip-conv" class="converter-box">
+                <h3>Convert PDF to ZIP</h3>
+                <input type="file" id="pdfToZipInput" accept=".pdf" multiple>
+                <button onclick="convertPdfToZip()" class="btn-primary">Convert to ZIP</button>
+                <div id="pdfToZipResult"></div>
+            </div>
+
+            <div id="zip-pdf-conv" class="converter-box">
+                <h3>Convert ZIP to PDF</h3>
+                <input type="file" id="zipToPdfInput" accept=".zip">
+                <button onclick="convertZipToPdf()" class="btn-primary">Convert to PDF</button>
+                <div id="zipToPdfResult"></div>
+            </div>
+
+            <div id="pdf-ppt-conv" class="converter-box">
+                <h3>Convert PDF to PowerPoint</h3>
+                <input type="file" id="pdfToPptInput" accept=".pdf">
+                <button onclick="convertPdfToPpt()" class="btn-primary">Convert to PPT</button>
+                <div id="pdfToPptResult"></div>
+            </div>
+
+            <div id="ppt-pdf-conv" class="converter-box">
+                <h3>Convert PowerPoint to PDF</h3>
+                <input type="file" id="pptToPdfInput" accept=".ppt,.pptx">
+                <button onclick="convertPptToPdf()" class="btn-primary">Convert to PDF</button>
+                <div id="pptToPdfResult"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Editor Page -->
+    <section id="editor" class="page">
+        <div class="container">
+            <h2>Online Editor</h2>
+            <div class="editor-container">
+                <div class="editor-toolbar">
+                    <button onclick="execCmd('bold')"><i class="fas fa-bold"></i></button>
+                    <button onclick="execCmd('italic')"><i class="fas fa-italic"></i></button>
+                    <button onclick="execCmd('underline')"><i class="fas fa-underline"></i></button>
+                    <button onclick="execCmd('strikeThrough')"><i class="fas fa-strikethrough"></i></button>
+                    <button onclick="execCmd('justifyLeft')"><i class="fas fa-align-left"></i></button>
+                    <button onclick="execCmd('justifyCenter')"><i class="fas fa-align-center"></i></button>
+                    <button onclick="execCmd('justifyRight')"><i class="fas fa-align-right"></i></button>
+                    <select onchange="execCmd('fontSize', this.value)">
+                        <option value="3">Normal</option>
+                        <option value="1">Small</option>
+                        <option value="5">Large</option>
+                        <option value="7">Huge</option>
+                    </select>
+                    <input type="color" onchange="execCmd('foreColor', this.value)">
+                </div>
+                <div id="textEditor" contenteditable="true" class="text-editor">
+                    Start typing your content here...
+                </div>
+                <button onclick="saveEditorContent()" class="btn-primary">Save Content</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Chat Page -->
+    <section id="ai-chat" class="page">
+        <div class="container">
+            <h2>AI Chat Assistant</h2>
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <i class="fas fa-robot"></i>
+                        <p>Hello! I'm your AI assistant. How can I help you today?</p>
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="userMessage" placeholder="Type your message...">
+                    <button onclick="sendMessage()" class="btn-primary">Send</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Engine Page -->
+    <section id="search" class="page">
+        <div class="container">
+            <h2>Search Engine</h2>
+            <div class="search-box">
+                <input type="text" id="searchQuery" placeholder="Search anything...">
+                <button onclick="performSearch()" class="btn-primary"><i class="fas fa-search"></i> Search</button>
+            </div>
+            <div id="searchResults" class="search-results"></div>
+        </div>
+    </section>
+
+    <!-- Content Creation Page -->
+    <section id="content" class="page">
+        <div class="container">
+            <h2>Create & Share Content</h2>
+            <div class="content-creator">
+                <div class="post-form">
+                    <textarea id="postContent" placeholder="What's on your mind?"></textarea>
+                    <div class="media-upload">
+                        <label for="postImage"><i class="fas fa-image"></i> Add Photo</label>
+                        <input type="file" id="postImage" accept="image/*" style="display:none;">
+                        <label for="postVideo"><i class="fas fa-video"></i> Add Video</label>
+                        <input type="file" id="postVideo" accept="video/*" style="display:none;">
+                        <label for="postPdf"><i class="fas fa-file-pdf"></i> Add PDF</label>
+                        <input type="file" id="postPdf" accept=".pdf" style="display:none;">
+                    </div>
+                    <button onclick="createPost()" class="btn-primary">Post</button>
+                </div>
+                <div class="posts-feed" id="postsFeed">
+                    <!-- Posts will appear here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Page -->
+    <section id="news" class="page">
+        <div class="container">
+            <h2>Latest News & Updates</h2>
+            <div class="news-grid" id="newsList">
+                <!-- News will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Vlogs Page -->
+    <section id="vlogs" class="page">
+        <div class="container">
+            <h2>Our Vlogs</h2>
+            <div class="vlogs-grid" id="vlogsList">
+                <!-- Vlogs will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="page">
+        <div class="container">
+            <h2>Contact & Support</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>WhatsApp</h3>
+                    <p>+91 9876543210</p>
+                    <a href="https://wa.me/919876543210" class="btn-contact">Chat Now</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Phone</h3>
+                    <p>+91 9876543210</p>
+                    <a href="tel:+919876543210" class="btn-contact">Call Now</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fab fa-instagram"></i>
+                    <h3>Instagram</h3>
+                    <p>@subhashcybersecurity</p>
+                    <a href="#" class="btn-contact">Follow</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fab fa-facebook"></i>
+                    <h3>Facebook</h3>
+                    <p>SubhashCyberSecurity</p>
+                    <a href="#" class="btn-contact">Visit Page</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fab fa-youtube"></i>
+                    <h3>YouTube</h3>
+                    <p>SubhashCyberSecurity</p>
+                    <a href="#" class="btn-contact">Subscribe</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>support@subhashcyber.com</p>
+                    <a href="mailto:support@subhashcyber.com" class="btn-contact">Send Email</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel -->
+    <section id="admin" class="page">
+        <div class="container">
+            <h2>Admin Panel</h2>
+            <div class="admin-dashboard">
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Total Users</h3>
+                        <p id="totalUsers">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-briefcase"></i>
+                        <h3>Job Applications</h3>
+                        <p id="totalApplications">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-certificate"></i>
+                        <h3>Certificates</h3>
+                        <p id="totalCertificates">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-download"></i>
+                        <h3>Downloads</h3>
+                        <p id="totalDownloads">0</p>
+                    </div>
+                </div>
+
+                <div class="admin-tabs">
+                    <button class="admin-tab-btn active" onclick="showAdminTab('users')">Manage Users</button>
+                    <button class="admin-tab-btn" onclick="showAdminTab('jobs')">Manage Jobs</button>
+                    <button class="admin-tab-btn" onclick="showAdminTab('content')">Manage Content</button>
+                    <button class="admin-tab-btn" onclick="showAdminTab('payments')">Payments</button>
+                </div>
+
+                <div id="adminUsersTab" class="admin-tab-content active">
+                    <h3>User Management</h3>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Registered</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTable">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="adminJobsTab" class="admin-tab-content">
+                    <h3>Job Postings Management</h3>
+                    <button onclick="showAddJobForm()" class="btn-primary">Add New Job</button>
+                    <div id="jobsManagementList"></div>
+                </div>
+
+                <div id="adminContentTab" class="admin-tab-content">
+                    <h3>Content Management</h3>
+                    <button onclick="showAddNewsForm()" class="btn-primary">Add News</button>
+                    <button onclick="showAddVlogForm()" class="btn-primary">Add Vlog</button>
+                    <div id="contentManagementList"></div>
+                </div>
+
+                <div id="adminPaymentsTab" class="admin-tab-content">
+                    <h3>Payment Management</h3>
+                    <div class="payment-settings">
+                        <div class="form-group">
+                            <label>UPI ID</label>
+                            <input type="text" id="upiId" placeholder="your-upi@bank">
+                        </div>
+                        <div class="form-group">
+                            <label>Payment Gateway</label>
+                            <select id="paymentGateway">
+                                <option>Razorpay</option>
+                                <option>Paytm</option>
+                                <option>PhonePe</option>
+                            </select>
+                        </div>
+                        <button onclick="savePaymentSettings()" class="btn-primary">Save Settings</button>
+                    </div>
+                    <div id="paymentsTable"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SubhashCyberSecurity</h3>
+                    <p>Complete Digital Platform for all your needs</p>
+                    <p class="developer-credit">Developed by: SubhashCyberSecurity</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#jobs">Jobs</a></li>
+                        <li><a href="#certificate">Certificates</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SubhashCyberSecurity. All rights reserved. | Developed by SubhashCyberSecurity</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
